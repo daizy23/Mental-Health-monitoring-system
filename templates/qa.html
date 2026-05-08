@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Q&A</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Express Your Thoughts</h1>
+        <p>Your typing behavior is securely analyzed to help us understand your emotional state.</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>How have you been feeling over the past few days?</h2>
+            <p>Take your time and type your thoughts in the box below.</p>
+            
+            <textarea id="userInput" rows="8" style="width: 100%; padding: 10px; font-family: inherit; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 15px;" placeholder="Start typing here..."></textarea>
+            
+            <button class="btn" id="submitBtn">Submit Response</button>
+        </div>
+    </div>
+
+    <script src="../static/js/tracker.js"></script>
+</body>
+</html>

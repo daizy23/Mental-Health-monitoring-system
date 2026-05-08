@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mental Health Management System</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome Back</h1>
+        <p>Please log in to view your dashboard and take an assessment.</p>
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div style="padding: 15px; margin-bottom: 20px; border-radius: 5px; 
+                                background-color: {% if category == 'success' %}#d4edda{% else %}#f8d7da{% endif %}; 
+                                color: {% if category == 'success' %}#155724{% else %}#721c24{% endif %};">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            <form action="/login" method="POST">
+                <div class="question">
+                    <label>Email Address:</label>
+                    <input type="email" name="email" required style="width: 100%; padding: 8px; margin-bottom: 10px;">
+                </div>
+
+                <div class="question">
+                    <label>Password:</label>
+                    <input type="password" name="password" required style="width: 100%; padding: 8px; margin-bottom: 20px;">
+                </div>
+
+                <button type="submit" class="btn">Login</button>
+                <p style="margin-top: 15px;">Don't have an account? <a href="/register">Register here</a>.</p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

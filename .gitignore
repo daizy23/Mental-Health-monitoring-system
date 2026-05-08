@@ -1,0 +1,5 @@
+instance/mental_health.db
+*.db
+__pycache__/
+myenv/
+venv/
